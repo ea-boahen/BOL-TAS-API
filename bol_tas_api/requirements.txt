@@ -1,7 +1,19 @@
+# Core Django
 Django>=5.1.1
 djangorestframework>=3.16.1
 djangorestframework-simplejwt>=5.5.1
+
+# Application Features
 qrcode[pil]>=8.2
 openpyxl>=3.1.5
 pillow>=12.1.0
+
+# Production Server & Database
+gunicorn>=21.2.0
+psycopg2-binary>=2.9.9
+dj-database-url>=2.1.0
+
+# Static Files & Security
+whitenoise>=6.6.0
+python-dotenv>=1.0.0
 

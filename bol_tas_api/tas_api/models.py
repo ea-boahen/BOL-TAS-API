@@ -131,36 +131,3 @@ class Teen(models.Model):
         if self.parent_phone and len(self.parent_phone) >= 4:
             return f"{self.parent_name or 'Parent'} (****{self.parent_phone[-3:]})"
         return self.parent_name or "N/A"
-
-
-class Attendance(models.Model):
-    """Model for tracking attendance"""
-    SERVICE_TYPE_CHOICES = [
-        ('Sunday Service', 'Sunday Service'),
-        ('Wednesday Service', 'Wednesday Service'),
-        ('Special Event', 'Special Event'),
-    ]
-
-    CHECK_IN_METHOD_CHOICES = [
-        ('qr_code', 'QR Code'),
-        ('bol_key', 'BOL Key'),
-        ('manual', 'Manual Search'),
-    ]
-
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    teen = models.ForeignKey(Teen, on_delete=models.CASCADE, related_name='attendances')
-    usher = models.ForeignKey(Usher, on_delete=models.SET_NULL, null=True, related_name='check_ins')
-    service_type = models.CharField(max_length=50, choices=SERVICE_TYPE_CHOICES, default='Sunday Service')
-    check_in_method = models.CharField(max_length=20, choices=CHECK_IN_METHOD_CHOICES, default='qr_code')
-    check_in_time = models.DateTimeField(default=timezone.now)
-    date = models.DateField(default=timezone.now)
-
-    class Meta:
-        db_table = 'attendance'
-        verbose_name = 'Attendance'
-        verbose_name_plural = 'Attendance Records'
-        ordering = ['-check_in_time']
-        unique_together = ['teen', 'date', 'service_type']
-
-    def __str__(self):
-        return f"{self.teen.full_name} - {self.date} ({self.service_type})"

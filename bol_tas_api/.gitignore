@@ -27,6 +27,7 @@ db.sqlite3
 db.sqlite3-journal
 /media
 /static
+/staticfiles
 
 # Virtual Environment
 venv/
@@ -56,4 +57,9 @@ htmlcov/
 
 # Backup files
 *.bak
+*.tmp
+*.old
+
+# Render
+.render/
 

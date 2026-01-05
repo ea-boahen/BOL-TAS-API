@@ -66,6 +66,8 @@ python test_api.py
 | File | Description |
 |------|-------------|
 | **POSTMAN_QUICK_START.md** | ⭐ Test API with Postman (5 min) |
+| **RENDER_DEPLOYMENT.md** | 🚀 Deploy to Render (production) |
+| **DEPLOYMENT_CHECKLIST.md** | Deployment checklist |
 | **POSTMAN_GUIDE.md** | Complete Postman testing guide |
 | **QUICKSTART.md** | 5-minute quick start guide |
 | **README.md** | Complete API documentation |
