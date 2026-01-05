@@ -1,0 +1,160 @@
+Bread of Life Teens Attendance System (BOL-TAS)
+Unified API Specification v1.0
+Base URL: https://api.breadoflife.org/v1/ Auth Pattern: JWT (JSON Web Token) required for all endpoints except Public routes.
+
+1. Public & Teen Endpoints (No Auth Required)
+These endpoints allow teens to interact with the system without needing a password.
+
+Endpoint
+
+Method
+
+Description
+
+/teens/register/
+
+POST
+
+Registers a new teen and triggers the QR code email.
+
+/teens/recover/
+
+POST
+
+Resends BOL-Key/QR to the teen's registered email.
+
+2. Usher & Check-In Endpoints (Usher/Admin Only)
+Requires Authorization: Bearer <token>.
+
+Endpoint
+
+Method
+
+Description
+
+/auth/login/
+
+POST
+
+Exchange usher credentials for a JWT token.
+
+/attendance/check-in/
+
+POST
+
+Marks attendance via QR UUID or BOL-Key.
+
+/teens/search/
+
+GET
+
+Fuzzy search by name. Returns "Tie-Breaker" info (Area/Parent).
+
+/teens/{id}/
+
+GET
+
+View a specific teen's profile and attendance history.
+
+3. Administrative Dashboard (Admin Only)
+High-level analytical data for church leadership.
+
+Endpoint
+
+Method
+
+Description
+
+/dashboard/summary/
+
+GET
+
+Key metrics: Total members, present today, %, and growth.
+
+/dashboard/trends/
+
+GET
+
+Chart data for the last X weeks (labels, data, visitors).
+
+/dashboard/distro/
+
+GET
+
+Pie chart data for residential areas (Dansoman, etc).
+
+/dashboard/missing/
+
+GET
+
+"Shepherding List": Teens absent for 3+ consecutive weeks.
+
+/dashboard/ushers/
+
+GET
+
+Audit log of check-ins performed by each usher.
+
+/dashboard/demo/
+
+GET
+
+Demographic breakdown (JHS, SHS, Graduates).
+
+4. Data Export & Management (Admin Only)
+Endpoint
+
+Method
+
+Description
+
+/reports/excel/
+
+GET
+
+Downloads formatted .xlsx file for board meetings.
+
+/ushers/manage/
+
+POST
+
+Invite a new usher or deactivate an existing account.
+
+5. Detailed Payload Examples
+Check-in Payload
+{
+"identifier": "25-402",
+"method": "bol_key",
+"service_type": "Sunday Service"
+}
+
+Smart Search Response (Handling Duplicates)
+[
+{
+"id": "uuid-123",
+"full_name": "Kofi Mensah",
+"bol_key": "25-402",
+"area": "Dansoman",
+"is_duplicate_name": true,
+"parent_hint": "Mrs. Mensah (****567)"
+}
+]
+
+The "Missing" List Logic
+[
+{
+"full_name": "Ama Serwaa",
+"weeks_absent": 4,
+"last_seen": "2025-11-20",
+"phone": "024XXXX890"
+}
+]
+
+6. Response Codes
+200 OK: Request successful.
+201 Created: Registration or check-in successful.
+400 Bad Request: Validation error (e.g., already checked in today).
+401 Unauthorized: Missing or expired token.
+403 Forbidden: Usher trying to access Admin dashboard.
+404 Not Found: Teen or ID not found in database.
+End of Specification

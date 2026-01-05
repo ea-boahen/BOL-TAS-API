@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "BOL-TAS API",
+    "description": "Bread of Life Teens Attendance System API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('token', jsonData.access);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@breadoflife.org\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login", ""]
+            }
+          }
+        },
+        {
+          "name": "Login (Usher)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usher1@breadoflife.org\",\n  \"password\": \"usher123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Endpoints",
+      "item": [
+        {
+          "name": "Register Teen",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"New Teen\",\n  \"email\": \"newteen@example.com\",\n  \"phone\": \"0241234567\",\n  \"parent_name\": \"Parent Name\",\n  \"parent_phone\": \"0244567890\",\n  \"area\": \"Dansoman\",\n  \"education_level\": \"JHS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/teens/register/",
+              "host": ["{{base_url}}"],
+              "path": ["teens", "register", ""]
+            }
+          }
+        },
+        {
+          "name": "Recover BOL-Key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kofi.mensah@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/teens/recover/",
+              "host": ["{{base_url}}"],
+              "path": ["teens", "recover", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-In & Search",
+      "item": [
+        {
+          "name": "Check-In (BOL-Key)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"26-001\",\n  \"method\": \"bol_key\",\n  \"service_type\": \"Sunday Service\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/attendance/check-in/",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "check-in", ""]
+            }
+          }
+        },
+        {
+          "name": "Search Teens",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/teens/search/?q=Kofi",
+              "host": ["{{base_url}}"],
+              "path": ["teens", "search", ""],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Kofi"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/summary/",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "summary", ""]
+            }
+          }
+        },
+        {
+          "name": "Dashboard Trends",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/trends/?weeks=8",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "trends", ""],
+              "query": [
+                {
+                  "key": "weeks",
+                  "value": "8"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Area Distribution",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/distro/",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "distro", ""]
+            }
+          }
+        },
+        {
+          "name": "Missing Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/missing/",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "missing", ""]
+            }
+          }
+        },
+        {
+          "name": "Usher Audit Log",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/ushers/?days=30",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "ushers", ""],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Demographics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/demo/",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "demo", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Management",
+      "item": [
+        {
+          "name": "List Ushers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ushers/manage/",
+              "host": ["{{base_url}}"],
+              "path": ["ushers", "manage", ""]
+            }
+          }
+        },
+        {
+          "name": "Invite Usher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"invite\",\n  \"email\": \"newusher@breadoflife.org\",\n  \"full_name\": \"New Usher\",\n  \"role\": \"usher\",\n  \"password\": \"securepass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/ushers/manage/",
+              "host": ["{{base_url}}"],
+              "path": ["ushers", "manage", ""]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
